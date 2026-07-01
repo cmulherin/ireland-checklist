@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mulherin Family — Ireland Move Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#F2ECDD;
+    --paper-deep:#E9E0C9;
+    --ink:#1B2421;
+    --navy:#14213D;
+    --shamrock:#2F6F4E;
+    --wine:#8C2F39;
+    --gold:#A6802C;
+    --line:#C9BD9C;
+  }
+  *{box-sizing:border-box;}
+  .mc-root{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Lora',serif;
+    max-width:760px;
+    margin:0 auto;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 1px 0 var(--line);
+  }
+  /* ---------- Boarding pass header ---------- */
+  .mc-header{
+    background:var(--navy);
+    color:var(--paper);
+    padding:22px 24px 18px;
+    position:relative;
+  }
+  .mc-eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#9FB4D8;
+    margin-bottom:6px;
+  }
+  .mc-route{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .mc-route-city{
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:.03em;
+  }
+  .mc-route-arrow{
+    font-family:'Space Mono',monospace;
+    color:#9FB4D8;
+    font-size:18px;
+  }
+  .mc-flightline{
+    margin-top:10px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:#C9D6EC;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .mc-countdown{
+    position:absolute;
+    right:24px;
+    top:22px;
+    text-align:right;
+  }
+  .mc-countdown-num{
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:34px;
+    line-height:1;
+    color:#F2ECDD;
+  }
+  .mc-countdown-label{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:#9FB4D8;
+  }
+  .mc-perf{
+    height:0;
+    border-top:2px dashed #4A5A7D;
+    position:relative;
+  }
+  .mc-perf:before,.mc-perf:after{
+    content:'';
+    position:absolute;
+    width:18px;height:18px;
+    background:var(--paper);
+    border-radius:50%;
+    top:-9px;
+  }
+  .mc-perf:before{left:-9px;}
+  .mc-perf:after{right:-9px;}
+
+  /* ---------- Progress strip ---------- */
+  .mc-progress-wrap{
+    padding:14px 24px 4px;
+    background:var(--paper-deep);
+    border-bottom:1px solid var(--line);
+  }
+  .mc-progress-toprow{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .mc-progress-track{
+    height:8px;
+    background:#DCD2B4;
+    border-radius:5px;
+    overflow:hidden;
+    margin-bottom:12px;
+  }
+  .mc-progress-fill{
+    height:100%;
+    background:var(--shamrock);
+    width:0%;
+    transition:width .3s ease;
+  }
+
+  /* ---------- Filters ---------- */
+  .mc-filters{
+    display:flex;
+    gap:8px;
+    padding:14px 24px;
+    flex-wrap:wrap;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .mc-tab{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:7px 13px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .mc-tab:hover{border-color:var(--navy);}
+  .mc-tab.active{
+    background:var(--navy);
+    color:var(--paper);
+    border-color:var(--navy);
+  }
+  .mc-catselect{
+    margin-left:auto;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--paper);
+    color:var(--ink);
+  }
+
+  /* ---------- List ---------- */
+  .mc-body{padding:6px 0 18px;}
+  .mc-category{
+    margin-top:18px;
+  }
+  .mc-category-tag{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 24px;
+    margin-bottom:6px;
+  }
+  .mc-category-tag .hole{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+  }
+  .mc-category-title{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    font-weight:700;
+  }
+  .mc-category-count{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:#8a8270;
+    margin-left:auto;
+  }
+
+  .mc-item{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:10px 24px;
+    border-top:1px solid #E2D9BE;
+    cursor:pointer;
+    overflow:hidden;
+  }
+  .mc-item:hover{background:rgba(0,0,0,0.02);}
+  .mc-check{
+    flex:0 0 auto;
+    width:20px;height:20px;
+    border:1.5px solid var(--navy);
+    border-radius:4px;
+    margin-top:2px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--paper);
+  }
+  .mc-check.checked{
+    background:var(--shamrock);
+    border-color:var(--shamrock);
+  }
+  .mc-check svg{width:13px;height:13px;display:none;}
+  .mc-check.checked svg{display:block;}
+  .mc-item-text{
+    font-size:15px;
+    line-height:1.45;
+    flex:1;
+  }
+  .mc-item.done .mc-item-text{
+    color:#8a8270;
+    text-decoration:line-through;
+    text-decoration-color:#b8ad8e;
+  }
+  .mc-item.collapsed{
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+  .mc-item-textrow{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .mc-collapse-toggle{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    color:var(--gold);
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0;
+    white-space:nowrap;
+  }
+  .mc-collapse-toggle:hover{color:var(--navy);}
+  .mc-badges{
+    display:flex;
+    gap:6px;
+    margin-top:5px;
+    flex-wrap:wrap;
+  }
+  .mc-badge{
+    font-family:'Space Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:.08em;
+    padding:2px 7px;
+    border-radius:3px;
+    font-weight:700;
+  }
+  .mc-badge.urgent{background:#F3DEDF;color:var(--wine);}
+  .mc-badge.malia{background:#F0E3C4;color:var(--gold);}
+  .mc-badge.due{background:#DCE7DF;color:var(--shamrock);}
+  .mc-badge.overdue{background:#F3DEDF;color:var(--wine);}
+
+  .mc-meta-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:7px;
+    flex-wrap:wrap;
+  }
+  .mc-meta-field{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:.04em;
+    color:#8a8270;
+  }
+  .mc-meta-field label{
+    text-transform:uppercase;
+    font-size:9.5px;
+  }
+  .mc-due-input,.mc-cat-inline{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    padding:3px 6px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    background:var(--paper);
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .mc-due-input{width:120px;}
+  .mc-cat-inline{max-width:190px;}
+  .mc-due-input:focus,.mc-cat-inline:focus{outline:1px solid var(--navy);}
+
+  .mc-stamp{
+    position:absolute;
+    right:18px;
+    top:6px;
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--wine);
+    border:2px solid var(--wine);
+    border-radius:4px;
+    padding:2px 8px;
+    transform:rotate(-8deg);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .mc-item.done .mc-stamp{opacity:.55;}
+
+  .mc-empty{
+    padding:30px 24px;
+    text-align:center;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:#8a8270;
+  }
+
+  .mc-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 24px;
+    border-top:1px solid var(--line);
+    background:var(--paper-deep);
+  }
+  .mc-footer-note{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:#8a8270;
+    letter-spacing:.03em;
+  }
+  .mc-reset{
+    font-family:'Space Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--wine);
+    background:none;
+    border:1px solid var(--wine);
+    border-radius:14px;
+    padding:5px 11px;
+    cursor:pointer;
+  }
+
+  .mc-add-task-btn{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:7px 13px;
+    border:1px solid var(--navy);
+    border-radius:20px;
+    background:var(--navy);
+    color:var(--paper);
+    cursor:pointer;
+  }
+
+  .mc-add-form{
+    margin:0 24px 16px;
+    padding:14px;
+    border:1px dashed var(--line);
+    border-radius:8px;
+    background:var(--paper-deep);
+    display:none;
+  }
+  .mc-add-form.open{display:block;}
+  .mc-add-form-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+    align-items:center;
+  }
+  .mc-add-form input[type="text"],
+  .mc-add-form select{
+    font-family:'Lora',serif;
+    font-size:13px;
+    padding:6px 9px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .mc-add-form input[type="text"].mc-add-text{flex:1;min-width:180px;}
+  .mc-add-form label.mc-checklabel{
+    font-family:'Space Mono',monospace;
+    font-size:10.5px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    color:var(--ink);
+  }
+  .mc-add-form-actions{display:flex;gap:8px;}
+  .mc-add-submit,.mc-add-cancel{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:16px;
+    cursor:pointer;
+  }
+  .mc-add-submit{background:var(--shamrock);border:1px solid var(--shamrock);color:#fff;}
+  .mc-add-cancel{background:transparent;border:1px solid var(--line);color:var(--ink);}
+
+  .mc-note-textarea{
+    display:block;
+    width:100%;
+    margin-top:9px;
+    font-family:'Lora',serif;
+    font-style:italic;
+    font-size:12.5px;
+    line-height:1.4;
+    padding:6px 9px;
+    border:1px dashed var(--line);
+    border-radius:6px;
+    background:transparent;
+    color:#6b6555;
+    resize:vertical;
+    min-height:30px;
+  }
+  .mc-note-textarea:focus,
+  .mc-note-textarea:not(:placeholder-shown){
+    border-style:solid;
+    background:var(--paper);
+    color:var(--ink);
+    font-style:normal;
+  }
+  .mc-note-textarea:focus{outline:1px solid var(--navy);}
+
+  .mc-subtasks{margin-top:9px;padding-left:2px;}
+  .mc-subtask{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    padding:5px 0;
+  }
+  .mc-subtask-main{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    flex:1;
+    min-width:0;
+  }
+  .mc-subcheck{
+    flex:0 0 auto;
+    width:15px;height:15px;
+    margin-top:2px;
+    border:1.3px solid var(--gold);
+    border-radius:3px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--paper);
+    cursor:pointer;
+  }
+  .mc-subcheck.checked{background:var(--gold);border-color:var(--gold);}
+  .mc-subcheck svg{width:10px;height:10px;display:none;}
+  .mc-subcheck.checked svg{display:block;}
+  .mc-subtext{font-size:13px;}
+  .mc-subtask.done .mc-subtext{
+    color:#8a8270;
+    text-decoration:line-through;
+    text-decoration-color:#b8ad8e;
+  }
+  .mc-subnote-input{
+    font-family:'Lora',serif;
+    font-style:italic;
+    font-size:11.5px;
+    padding:3px 7px;
+    border:1px dashed var(--line);
+    border-radius:5px;
+    background:transparent;
+    color:#8a8270;
+    width:100%;
+    max-width:320px;
+  }
+  .mc-subnote-input:focus,
+  .mc-subnote-input:not(:placeholder-shown){
+    outline:none;
+    border-style:solid;
+    color:var(--ink);
+    background:var(--paper);
+    font-style:normal;
+  }
+  .mc-subnote-input:focus{border-color:var(--navy);}
+  .mc-subdel{
+    flex:0 0 auto;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    color:#8a8270;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0 4px;
+    line-height:1;
+  }
+  .mc-subdel:hover{color:var(--wine);}
+  .mc-subtask-add{margin-top:2px;}
+  .mc-subtask-input{
+    font-family:'Lora',serif;
+    font-size:12.5px;
+    padding:4px 8px;
+    border:1px dashed var(--line);
+    border-radius:5px;
+    background:transparent;
+    color:#8a8270;
+    width:100%;
+    max-width:280px;
+  }
+  .mc-subtask-input:focus{
+    outline:none;
+    border-style:solid;
+    color:var(--ink);
+    background:var(--paper);
+  }
+  .mc-subtask-note{
+    font-family:'Space Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:.03em;
+    color:var(--gold);
+    margin-top:5px;
+  }
+
+  .mc-section-nav{
+    display:flex;
+    gap:6px;
+    padding:12px 24px;
+    flex-wrap:wrap;
+    background:var(--navy);
+    border-bottom:1px solid var(--line);
+  }
+  .mc-section-nav-btn{
+    font-family:'Space Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+    padding:6px 11px;
+    border:1px solid #4A5A7D;
+    border-radius:16px;
+    background:transparent;
+    color:#C9D6EC;
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .mc-section-nav-btn:hover{
+    background:#4A5A7D;
+    color:var(--paper);
+  }
+
+  @media (max-width:480px){
+    .mc-countdown{position:static;text-align:left;margin-top:10px;}
+    .mc-route-city{font-size:22px;}
+    .mc-catselect{margin-left:0;}
+  }
+</style>
+</head>
+<body style="margin:0;padding:32px 12px;background:#E9E0C9;min-height:100vh;">
+<div class="mc-root" id="mcRoot">
+
+  <div class="mc-header">
+    <div class="mc-eyebrow">Mulherin Family · Boarding Pass for a Move</div>
+    <div class="mc-route">
+      <span class="mc-route-city">SFO</span>
+      <span class="mc-route-arrow">✈ &nbsp;·&nbsp;</span>
+      <span class="mc-route-city">DUB</span>
+    </div>
+    <div class="mc-flightline">
+      <span>EI 0060</span>
+      <span>MON 27 JUL 2026</span>
+      <span>SEATS 42D·42E·42G·42H·42K</span>
+    </div>
+    <div class="mc-countdown">
+      <div class="mc-countdown-num" id="mcCountdown">--</div>
+      <div class="mc-countdown-label">days to departure</div>
+    </div>
+  </div>
+  <div class="mc-perf"></div>
+
+  <div class="mc-section-nav" id="mcSectionNav"></div>
+
+  <div class="mc-progress-wrap">
+    <div class="mc-progress-toprow">
+      <span id="mcProgressLabel">0 / 0 packed</span>
+      <span id="mcProgressPct">0%</span>
+    </div>
+    <div class="mc-progress-track"><div class="mc-progress-fill" id="mcProgressFill"></div></div>
+  </div>
+
+  <div class="mc-filters">
+    <button class="mc-tab active" data-filter="all">All</button>
+    <button class="mc-tab" data-filter="urgent">Urgent</button>
+    <button class="mc-tab" data-filter="malia">Malia's tasks</button>
+    <button class="mc-tab" data-filter="open">Not done</button>
+    <select class="mc-catselect" id="mcCatSelect">
+      <option value="all">All categories</option>
+    </select>
+    <button class="mc-add-task-btn" id="mcAddTaskBtn">+ Add task</button>
+  </div>
+
+  <div class="mc-add-form" id="mcAddForm">
+    <div class="mc-add-form-row">
+      <input type="text" class="mc-add-text" id="mcNewTaskText" placeholder="Task description…">
+    </div>
+    <div class="mc-add-form-row">
+      <select id="mcNewTaskCat"></select>
+      <label class="mc-checklabel"><input type="checkbox" id="mcNewTaskUrgent"> Urgent</label>
+      <label class="mc-checklabel"><input type="checkbox" id="mcNewTaskMalia"> Malia's task</label>
+    </div>
+    <div class="mc-add-form-actions">
+      <button class="mc-add-submit" id="mcAddSubmit">Add task</button>
+      <button class="mc-add-cancel" id="mcAddCancel">Cancel</button>
+    </div>
+  </div>
+
+  <div class="mc-body" id="mcBody"></div>
+
+  <div class="mc-footer">
+    <span class="mc-footer-note" id="mcSyncNote">Syncing checklist…</span>
+    <button class="mc-reset" id="mcReset">Reset all</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const BASE_TASKS = [
+    // Documents & identity
+    {id:'doc1', cat:'Documents & identity', text:'Check all 5 passports are valid for travel', urgent:true},
+    {id:'doc2', cat:'Documents & identity', text:'Gather original birth certificates for Lana, Kina, Caelan', urgent:false},
+    {id:'doc3', cat:'Documents & identity', text:'Gather marriage certificate', urgent:false},
+    {id:'doc4', cat:'Documents & identity', text:'Make certified copies and digital scans of all documents', urgent:false},
+
+    // Malia — Stamp 4
+    {id:'s4_1', cat:"Malia — Irish immigration (Stamp 4)", text:'Research the Join Family visa route at irishimmigration.ie', urgent:false, malia:true},
+    {id:'s4_2', cat:"Malia — Irish immigration (Stamp 4)", text:'Book IRP registration appointment before departure — Dublin slots fill fast', urgent:false, malia:true},
+    {id:'s4_3', cat:"Malia — Irish immigration (Stamp 4)", text:'Apply for PPSN (Personal Public Service Number) on arrival', urgent:false, malia:true},
+
+    // Phone & 2FA
+    {id:'ph1', cat:'US phone numbers & 2FA', text:'Port US number to Google Voice BEFORE cancelling carrier plan', urgent:true},
+    {id:'ph2', cat:'US phone numbers & 2FA', text:"Port Malia's US number to Google Voice BEFORE cancelling carrier plan", urgent:false, malia:true},
+    {id:'ph3', cat:'US phone numbers & 2FA', text:'Test 2FA SMS still works after porting', urgent:false},
+    {id:'ph4', cat:'US phone numbers & 2FA', text:'Switch key accounts to an authenticator app (Google Authenticator / Authy)', urgent:false},
+
+    // Health
+    {id:'h1', cat:'Health & medical', text:'Research Irish private health insurance — VHI, Laya, Irish Life Health', urgent:true},
+    {id:'h2', cat:'Health & medical', text:'Get any needed prescriptions with a 3-month supply before leaving', urgent:true},
+    {id:'h3', cat:'Health & medical', text:'Collect medical and dental records for all 5 family members', urgent:false},
+    {id:'h4', cat:'Health & medical', text:"Confirm kids' vaccinations are up to date and get printed records", urgent:false},
+    {id:'h5', cat:'Health & medical', text:'Find and register with a GP and dentist in Dublin', urgent:false},
+
+    // Driving
+    {id:'d1', cat:'Malia — driving', text:'Get International Driving Permit (IDP) from AAA before leaving — valid 1 year in Ireland', urgent:false, malia:true},
+    {id:'d2', cat:'Malia — driving', text:'Research path to a full Irish driving licence — check ndls.ie for US licence exchange', urgent:false, malia:true},
+
+    // ECCE
+    {id:'e1', cat:"Caelan's preschool (ECCE scheme)", text:'Access mygov.ie account to apply for ECCE supplementary support', urgent:true},
+    {id:'e2', cat:"Caelan's preschool (ECCE scheme)", text:'Contact preschools/crèches in Dublin area — demand is high, act fast', urgent:true},
+    {id:'e3', cat:"Caelan's preschool (ECCE scheme)", text:'Apply for NCS (National Childcare Scheme) subsidy if eligible', urgent:false},
+
+    // Banking
+    {id:'b1', cat:'Banking & finances', text:'Open Irish bank account for Malia — N26 or Revolut, easiest before having a PPSN', urgent:false, malia:true},
+    {id:'b2', cat:'Banking & finances', text:'Open family Irish bank accounts after PPSN obtained', urgent:false},
+    {id:'b3', cat:'Banking & finances', text:'Set up Revolut or Wise for USD → EUR conversion', urgent:false},
+    {id:'b4', cat:'Banking & finances', text:'Notify US bank of international move', urgent:false},
+    {id:'b5', cat:'Banking & finances', text:'Research US expat tax obligations — FBAR, FATCA still required', urgent:false},
+
+    // San Mateo departure
+    {id:'sm1', cat:'San Mateo departure', text:'Cancel or pause US subscriptions and memberships', urgent:false},
+    {id:'sm2', cat:'San Mateo departure', text:'Set up US mail forwarding', urgent:false},
+    {id:'sm3', cat:'San Mateo departure', text:'Notify IRS of address change (Form 8822)', urgent:false},
+    {id:'sm4', cat:'San Mateo departure', text:'Notify Social Security Administration of address change', urgent:false},
+
+    // Airport logistics
+    {id:'a1', cat:'Luggage & airport logistics', text:'Arrange SFO departure transport — large van or two vehicles for 5 people + all luggage', urgent:true},
+    {id:'a2', cat:'Luggage & airport logistics', text:'Confirm Dublin Airport pickup — decide who is collecting the family', urgent:true},
+  ];
+
+  const root = document.getElementById('mcRoot');
+  const body = document.getElementById('mcBody');
+  const catSelect = document.getElementById('mcCatSelect');
+  const sectionNav = document.getElementById('mcSectionNav');
+  const syncNote = document.getElementById('mcSyncNote');
+  const resetBtn = document.getElementById('mcReset');
+  const addTaskBtn = document.getElementById('mcAddTaskBtn');
+  const addForm = document.getElementById('mcAddForm');
+  const addTextInput = document.getElementById('mcNewTaskText');
+  const addCatSelect = document.getElementById('mcNewTaskCat');
+  const addUrgentBox = document.getElementById('mcNewTaskUrgent');
+  const addMaliaBox = document.getElementById('mcNewTaskMalia');
+  const addSubmitBtn = document.getElementById('mcAddSubmit');
+  const addCancelBtn = document.getElementById('mcAddCancel');
+
+  const DEFAULT_DONE = {
+    'doc1': true,
+    's4_1': true,
+    'e2': true
+  };
+  const DEFAULT_OVERRIDES = {
+    'doc1': { note: "Kina's passport must be valid 6+ months beyond arrival (she's an Irish citizen) — confirmed OK. Everyone else's passports are valid for the foreseeable future." },
+    'doc2': { note: 'We should already have these. Plan: bring one original set to Ireland, leave one original set in San Mateo.' },
+    'doc3': { note: 'Should be in the safety deposit box — confirm when checking it.' },
+    'doc4': { note: 'Original (non-apostilled) copies are sufficient. Scans continue to live in the family Google Drive folder.' },
+    's4_1': { note: "Malia is a US citizen — visa-exempt for Ireland, no D-visa needed.\n\nDocuments needed at Dublin Airport border control:\n- Valid passport (Malia)\n- Marriage certificate (Both)\n\nMalia tells the immigration officer she intends to reside based on marriage to Conor (Irish citizen). She'll get a landing stamp valid up to 90 days, and must register with ISD within that window." },
+    's4_2': { note: "CORRECTION: Burgh Quay appointments can only be BOOKED after arrival in Ireland — not before departure.\n\nBefore departure: create Malia's ISD Digital Contact Centre portal account (Malia — still needs doing).\n\nAt the appointment (must attend together), bring:\n- Original marriage certificate (Both)\n- Malia's original passport (Malia)\n- Conor's original Irish passport (Conor)\n- Evidence of joint address (Both)\n- Evidence of financial means / income (Conor)\n\nIncome confirmed to comfortably meet the new €75,000/3-year sponsor threshold (Conor, effective 12 June 2026, up from €40,000). Address will be Conor's parents' house — need proof of that address (Both)." },
+    's4_3': { note: "Apply via MyGovID once Malia has an Irish address (staying at Conor's parents' house) — upload ID, proof of address, and reason for needing a PPSN (Malia). Easiest to do once the IRP/Stamp 4 is in hand, though not strictly required first." },
+    'ph1': { due: '2026-07-21', note: "Both on AT&T through Malia's family account. Conor may already have a Google Voice account — confirm/set up. Start the porting process 5–6 days before departure (due date set to July 21)." },
+    'ph2': { due: '2026-07-21', note: "Both on AT&T through Malia's family account. Malia already has a Google Voice account set up. Start porting 5–6 days before departure (due date set to July 21)." },
+    'ph3': { note: "Conor has started a list of 2FA sites/accounts to update and has already done some of them. Malia has more of her list still to work through." },
+    'ph4': { note: "Both already use Okta Verify / an authenticator app for many accounts — largely already in place. Remaining work is really the same as the ph3 list: finishing the switch on whatever's left on each person's list." },
+    'h1': { note: "Haven't compared plans yet (VHI, Laya, Irish Life Health). Need to purchase in advance — at minimum Malia needs proof of health insurance. Would be good for everyone's coverage to start July 28th.\n\n(Worth double-checking whether proof of insurance is actually a hard requirement for the Stamp 4 spouse registration specifically — the standard document list we found didn't call it out — but good to have regardless.)" },
+    'h3': { note: "Malia already has the kids' dental and medical records. Conor still needs to request his own — from both Kaiser and Blue Shield." },
+    'h4': { note: 'Kids confirmed up to date on vaccines. Still need the printed records.' },
+    'h5': { note: "Malia is working on finding a GP/clinic and a dentist for the kids in Dublin. Conor will see his own (US) dentist once more before departure — separate from finding a Dublin dentist for himself." },
+    'd1': { note: 'Malia has the IDP paperwork but has not submitted it yet.' },
+    'd2': { note: "CORRECTED FINDING: switching Malia's licence from Hawai'i to California would NOT help — the US isn't on Ireland's recognised-exchange list at all (checked the official NDLS list directly; it covers Australia, Canada by province, UK, Japan, South Korea, South Africa, and a few others, but no US states). So no direct exchange either way.\n\nWhat this actually means: Malia will need to go through Ireland's standard licensing process — but since she already holds a full US licence, she qualifies for two shortcuts: (1) reduced Essential Driver Training — 6 lessons instead of 12, and (2) exemption from the usual 6-month learner-permit waiting period before sitting the test." },
+    'e1': { note: "Caelan's PPSN has already been obtained and given to Chrysalis (preschool) — not repeating the number here since this checklist link is shared.\n\nBlocker: Conor's mygov.ie account needs phone verification, but mygov.ie support says there's a known technical issue sending verification codes to US/Canada numbers (no fix ETA). Workaround per their support team: call 00353 71 967 2616 (Mon–Fri, 9:15–17:00) using an Irish mobile number temporarily — plan is to use Conor's Mam's or sister's number — to verify, then set up Microsoft Authenticator for future access.\n\nThis same mygov.ie access is also what's blocking the NCS Child Award below (Chrysalis has requested it)." },
+    'e2': { note: 'Confirmed — Caelan has a preschool place at Chrysalis.' },
+    'e3': { note: "Chrysalis (preschool) has requested the NCS Child Award. This depends on the same mygov.ie account access blocker as above (task e1) — once that's resolved, produce and send the award document to Chrysalis." },
+    'b1': { note: "Revolut makes sense — Conor already has a EUR Revolut account, and the family is already used to it too." },
+    'b2': { note: "Possible plan: use Revolut for everyone. Not against a traditional bank though — Conor also has an older EBS account with money in it, in addition to Revolut, and it's possible they keep using both EBS and Revolut rather than consolidating onto just one." },
+    'b3': { note: "Conor already has a EUR Revolut account in active use, so a lot of this is already in place. Mainly need to confirm it covers the USD→EUR conversion needs for moving savings, not just day-to-day spending." },
+    'b4': { note: "Not a big concern for this family — low priority." },
+    'b5': { note: "Both Malia and Conor need to be aware of and prepare for expat taxes. They currently file with TurboTax. This year is extra complex: federal taxes plus part-year state returns for Hawai'i (Jan 1 – June 17) and California (June 18 – departure July 27), on top of first-year FBAR/FATCA obligations as expats." },
+    'sm1': { note: "Need to list and review all subscriptions to decide which to cancel and when. May retain some — e.g. Apple One Bundle, since US family also uses it." },
+    'sm2': { note: "Already forwarded mail from the old Hawai'i address to San Mateo (Malia's parents). Not planning to forward mail all the way to Ireland — a handful of accounts will get their address updated directly to the new Ireland address (Conor's parents' house). USPS Informed Delivery is set up at Malia's parents' address so incoming mail can be monitored remotely. Plan is to go paperless wherever possible." },
+    'sm3': { note: "Not started yet. New Ireland address (Conor's parents' house) is already known and ready to use on the form." },
+    'sm4': { note: "Not started. Answered: this is NOT a hard requirement unless currently receiving Social Security benefits — SSA doesn't mandate an address update for non-beneficiaries. Good practice for record-keeping (future benefit statements, replacing a lost SSN card, identity verification later), but can be treated as optional/lower priority rather than a must-do before departure." },
+    'custom_appleid': { note: "Recommended path to keep the US Apple One Bundle (which US family also uses) while still being able to access Irish-restricted apps once living in Ireland. Both Conor and Malia need to set one up." },
+    'a1': { note: "Still TBD. Options being considered: an XL Lyft/Uber, a ride from Malia's parents, and possibly Malia's brother too for extra capacity." },
+    'a2': { note: "Still TBD. Considering renting a van (via Conor's Mam) just for baggage, plus Conor's parents' car(s) to carry the 5 of you." }
+  };
+  const DEFAULT_CUSTOM_TASKS = [
+    { id: 'custom_safetydeposit', cat: 'Documents & identity', text: 'Check safety deposit box for marriage certificate and other documents', urgent: false },
+    { id: 'custom_appleid', cat: 'US phone numbers & 2FA', text: 'Set up Irish-based Apple accounts for Conor and Malia', urgent: false }
+  ];
+  const DEFAULT_SUBTASKS = {
+    'doc2': [
+      { id: 'sub_doc2_1', text: 'Set aside one original birth-certificate set to bring to Ireland', done: false, note: '' },
+      { id: 'sub_doc2_2', text: 'Set aside one original birth-certificate set to leave in San Mateo', done: false, note: '' }
+    ],
+    's4_2': [
+      { id: 'sub_s42_1', text: "Create Malia's ISD Digital Contact Centre account before departure (Malia)", done: false, note: 'Use a phone number that will work for 2FA once in Ireland.' },
+      { id: 'sub_s42_2', text: 'After arrival: book the Burgh Quay registration appointment (Both attend)', done: false, note: 'Must be within 90 days of landing (or before the landing stamp expiry, if sooner).' },
+      { id: 'sub_s42_3', text: "Gather 3 years of income evidence — tax returns/W-2s, pay stubs (Conor)", done: false, note: 'Confirmed income comfortably meets the €75,000/3-year threshold — just need the paperwork.' },
+      { id: 'sub_s42_4', text: "Get proof of address at Conor's parents' house (Both)", done: false, note: "e.g. a letter from Conor's parents plus a recent utility bill or bank statement showing their address." },
+      { id: 'sub_s42_5', text: 'Bring original marriage certificate (Both) and both original passports (Malia + Conor) to the appointment', done: false, note: '' }
+    ],
+    's4_3': [
+      { id: 'sub_s43_1', text: 'Set up a basic MyGovID account (Malia)', done: false, note: '' },
+      { id: 'sub_s43_2', text: 'Gather ID and proof of address for the PPSN application (Malia)', done: false, note: '' },
+      { id: 'sub_s43_3', text: 'Submit the PPSN application (Malia)', done: false, note: 'Easiest once IRP/Stamp 4 is in hand.' }
+    ],
+    'ph1': [
+      { id: 'sub_ph1_1', text: 'Confirm/set up Google Voice account (Conor)', done: false, note: 'May already have one — just needs confirming.' },
+      { id: 'sub_ph1_2', text: 'Start AT&T port-out to Google Voice (Conor)', done: false, note: 'Kick off 5–6 days before departure.' }
+    ],
+    'ph2': [
+      { id: 'sub_ph2_1', text: 'Start AT&T port-out to Google Voice (Malia)', done: false, note: 'Malia already has her Google Voice account ready — just needs the port kicked off 5–6 days before departure.' }
+    ],
+    'ph3': [
+      { id: 'sub_ph3_1', text: "Finish remaining items on Conor's 2FA site list", done: false, note: '' },
+      { id: 'sub_ph3_2', text: "Work through Malia's 2FA site list", done: false, note: '' }
+    ],
+    'h1': [
+      { id: 'sub_h1_1', text: 'Compare VHI, Laya, and Irish Life Health plans', done: false, note: '' },
+      { id: 'sub_h1_2', text: 'Purchase policy for Malia (proof of insurance)', done: false, note: 'Minimum requirement — confirm coverage start date.' },
+      { id: 'sub_h1_3', text: 'Consider extending coverage to the rest of the family from July 28th', done: false, note: '' }
+    ],
+    'h3': [
+      { id: 'sub_h3_1', text: "Kids' medical & dental records", done: true, note: 'Malia already has these.' },
+      { id: 'sub_h3_2', text: "Request Conor's records from Kaiser", done: false, note: '' },
+      { id: 'sub_h3_3', text: "Request Conor's records from Blue Shield", done: false, note: '' }
+    ],
+    'h4': [
+      { id: 'sub_h4_1', text: 'Get printed vaccination records for the kids', done: false, note: '' }
+    ],
+    'h5': [
+      { id: 'sub_h5_1', text: 'Malia: find a GP/clinic in Dublin', done: false, note: '' },
+      { id: 'sub_h5_2', text: "Malia: find the kids' dentist in Dublin", done: false, note: '' },
+      { id: 'sub_h5_3', text: 'Conor: one more dentist visit before departure (US)', done: false, note: '' }
+    ],
+    'd1': [
+      { id: 'sub_d1_1', text: 'Submit IDP paperwork to AAA (Malia)', done: false, note: '' }
+    ],
+    'd2': [
+      { id: 'sub_d2_1', text: 'Pass the driver theory test (Malia)', done: false, note: '' },
+      { id: 'sub_d2_2', text: 'Apply for an Irish learner permit (Malia)', done: false, note: '' },
+      { id: 'sub_d2_3', text: 'Apply for reduced EDT (6 lessons) + exemption from the 6-month waiting period', done: false, note: 'Eligible because she already holds a full US licence — use the RSA reduced-EDT application form.' },
+      { id: 'sub_d2_4', text: 'Complete the 6 reduced EDT lessons (Malia)', done: false, note: '' },
+      { id: 'sub_d2_5', text: 'Pass the Irish driving test (Malia)', done: false, note: '' },
+      { id: 'sub_d2_6', text: 'Apply for the full Irish driving licence', done: false, note: '' }
+    ],
+    'e1': [
+      { id: 'sub_e1_1', text: "Provide Caelan's PPSN to Chrysalis", done: true, note: 'Already done.' },
+      { id: 'sub_e1_2', text: "Call mygov.ie support (00353 71 967 2616, Mon–Fri 9:15–17:00) using Mam's or sister's Irish number to verify Conor's account", done: false, note: '' },
+      { id: 'sub_e1_3', text: 'Set up Microsoft Authenticator on the mygov.ie account once verified', done: false, note: 'Avoids the US/Canada SMS issue for future logins.' }
+    ],
+    'e3': [
+      { id: 'sub_e3_1', text: "Produce the NCS Child Award once mygov.ie access is restored", done: false, note: '' },
+      { id: 'sub_e3_2', text: 'Send the NCS Child Award to Chrysalis', done: false, note: '' }
+    ],
+    'b1': [
+      { id: 'sub_b1_1', text: 'Set up/confirm Revolut account for Malia', done: false, note: '' }
+    ],
+    'b2': [
+      { id: 'sub_b2_1', text: 'Decide: Revolut-only for the family vs. keeping EBS + Revolut both', done: false, note: '' },
+      { id: 'sub_b2_2', text: "Confirm Conor's EBS account access still works from Ireland", done: false, note: '' }
+    ],
+    'b3': [
+      { id: 'sub_b3_1', text: "Confirm Revolut covers the USD→EUR conversion needed for moving savings over (not just day-to-day spending)", done: false, note: '' }
+    ],
+    'b5': [
+      { id: 'sub_b5_1', text: 'Determine if TurboTax can handle FBAR/FATCA filing as expats', done: false, note: '' },
+      { id: 'sub_b5_2', text: "File part-year Hawai'i state return (Jan 1 – June 17)", done: false, note: '' },
+      { id: 'sub_b5_3', text: 'File part-year California state return (June 18 – departure)', done: false, note: '' },
+      { id: 'sub_b5_4', text: 'Research whether a cross-border/expat tax specialist is needed for the first year abroad', done: false, note: '' }
+    ],
+    'sm1': [
+      { id: 'sub_sm1_1', text: 'List and review all current subscriptions/memberships', done: false, note: '' },
+      { id: 'sub_sm1_2', text: 'Decide on Apple One Bundle', done: false, note: 'Likely to retain — US family also uses it.' }
+    ],
+    'sm2': [
+      { id: 'sub_sm2_1', text: 'Forward mail from Hawai\u2019i to San Mateo', done: true, note: 'Already done.' },
+      { id: 'sub_sm2_2', text: "Set up USPS Informed Delivery at Malia's parents' address", done: true, note: 'Already done.' },
+      { id: 'sub_sm2_3', text: 'Update select account addresses directly to the Ireland address', done: false, note: '' },
+      { id: 'sub_sm2_4', text: 'Move remaining accounts to paperless billing/statements', done: false, note: '' }
+    ],
+    'sm3': [
+      { id: 'sub_sm3_1', text: 'File IRS Form 8822 with the new Ireland address', done: false, note: '' }
+    ],
+    'custom_appleid': [
+      { id: 'sub_appleid_1', text: 'Set up Irish Apple ID (Conor)', done: false, note: '' },
+      { id: 'sub_appleid_2', text: 'Set up Irish Apple ID (Malia)', done: false, note: '' }
+    ],
+    'a1': [
+      { id: 'sub_a1_1', text: 'Decide: XL Lyft/Uber vs. a ride from family (Malia\u2019s parents/brother)', done: false, note: '' },
+      { id: 'sub_a1_2', text: 'Confirm final transport plan and vehicle count for 5 people + all luggage', done: false, note: '' }
+    ],
+    'a2': [
+      { id: 'sub_a2_1', text: "Confirm van rental for luggage (via Conor's Mam)", done: false, note: '' },
+      { id: 'sub_a2_2', text: "Confirm Conor's parents' vehicle(s) for the 5 people", done: false, note: '' },
+      { id: 'sub_a2_3', text: 'Finalize total vehicle count/plan for Dublin arrival', done: false, note: '' }
+    ]
+  };
+
+
+
+  let done = {};          // { taskId: true/false }
+  let overrides = {};     // { taskId: { cat: '...', due: 'YYYY-MM-DD' } }
+  let customTasks = [];   // [{id, cat, text, urgent, malia}]
+  let subtasks = {};      // { taskId: [{id, text, done}] }
+  let filter = 'all';
+  let category = 'all';
+  let expandedDone = new Set(); // task ids the user has manually expanded despite being done
+  const STORAGE_KEY = 'mulherin-ireland-checklist';
+
+  // Countdown
+  const departure = new Date('2026-07-27T00:00:00');
+  const today = new Date();
+  const days = Math.ceil((departure - today) / 86400000);
+  document.getElementById('mcCountdown').textContent = days >= 0 ? days : '0';
+
+  function checkIcon(){
+    return '<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.7L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function checkIconSmall(){
+    return '<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.7L13 4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function slugify(s){
+    return 'cat-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  function allTasks(){
+    return BASE_TASKS.concat(customTasks);
+  }
+  function getSubtasks(id){
+    return subtasks[id] || [];
+  }
+  function hasIncompleteSubtasks(id){
+    const subs = getSubtasks(id);
+    return subs.length > 0 && subs.some(s => !s.done);
+  }
+  function effCat(t){
+    return (overrides[t.id] && overrides[t.id].cat) || t.cat;
+  }
+  function effDue(t){
+    return (overrides[t.id] && overrides[t.id].due) || '';
+  }
+  function effNote(t){
+    return (overrides[t.id] && overrides[t.id].note) || '';
+  }
+  function allCategories(){
+    const set = new Set(allTasks().map(t => effCat(t)));
+    return [...set];
+  }
+  function formatDue(iso){
+    if (!iso) return '';
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  }
+  function isOverdue(iso){
+    if (!iso) return false;
+    const d = new Date(iso + 'T00:00:00');
+    const t = new Date(); t.setHours(0,0,0,0);
+    return d < t;
+  }
+
+  function rebuildCatSelect(){
+    const prev = catSelect.value || 'all';
+    catSelect.innerHTML = '<option value="all">All categories</option>';
+    allCategories().forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      catSelect.appendChild(opt);
+    });
+    const stillExists = [...catSelect.options].some(o => o.value === prev);
+    catSelect.value = stillExists ? prev : 'all';
+    category = catSelect.value;
+  }
+
+  function rebuildAddCatSelect(){
+    const prev = addCatSelect.value;
+    addCatSelect.innerHTML = '';
+    allCategories().forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      addCatSelect.appendChild(opt);
+    });
+    const newOpt = document.createElement('option');
+    newOpt.value = '__new__'; newOpt.textContent = '+ New category…';
+    addCatSelect.appendChild(newOpt);
+    const stillExists = [...addCatSelect.options].some(o => o.value === prev);
+    if (stillExists) addCatSelect.value = prev;
+  }
+
+  function rebuildSectionNav(){
+    sectionNav.innerHTML = '';
+    allCategories().forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'mc-section-nav-btn';
+      btn.textContent = c;
+      btn.addEventListener('click', () => jumpToSection(c));
+      sectionNav.appendChild(btn);
+    });
+  }
+
+  function jumpToSection(catName){
+    // Make sure the target section will actually be visible before scrolling to it.
+    filter = 'all';
+    category = 'all';
+    document.querySelectorAll('.mc-tab').forEach(t => t.classList.remove('active'));
+    const allTab = document.querySelector('.mc-tab[data-filter="all"]');
+    if (allTab) allTab.classList.add('active');
+    render();
+    requestAnimationFrame(() => {
+      const el = document.getElementById(slugify(catName));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function render(){
+    rebuildCatSelect();
+    rebuildAddCatSelect();
+    rebuildSectionNav();
+    body.innerHTML = '';
+    const cats = allCategories();
+    let visibleCats = category === 'all' ? cats : [category];
+    let anyVisible = false;
+
+    visibleCats.forEach(catName => {
+      let items = allTasks().filter(t => effCat(t) === catName);
+      if (filter === 'urgent') items = items.filter(t => t.urgent);
+      if (filter === 'malia') items = items.filter(t => t.malia);
+      if (filter === 'open') items = items.filter(t => !done[t.id]);
+      if (items.length === 0) return;
+      anyVisible = true;
+
+      const catDiv = document.createElement('div');
+      catDiv.className = 'mc-category';
+      catDiv.id = slugify(catName);
+
+      const tag = document.createElement('div');
+      tag.className = 'mc-category-tag';
+      const doneCount = items.filter(t => done[t.id]).length;
+      tag.innerHTML = `<span class="hole"></span><span class="mc-category-title">${escapeHtml(catName)}</span><span class="mc-category-count">${doneCount}/${items.length}</span>`;
+      catDiv.appendChild(tag);
+
+      items.forEach(t => {
+        const row = document.createElement('div');
+        row.className = 'mc-item' + (done[t.id] ? ' done' : '');
+        row.dataset.id = t.id;
+
+        const badges = [];
+        if (t.urgent) badges.push('<span class="mc-badge urgent">Urgent</span>');
+        if (t.malia) badges.push('<span class="mc-badge malia">Malia</span>');
+        const due = effDue(t);
+        if (due) badges.push(`<span class="mc-badge ${isOverdue(due) ? 'overdue' : 'due'}">Due ${formatDue(due)}</span>`);
+
+        const catOptions = allCategories().map(c =>
+          `<option value="${escapeHtml(c)}" ${c === effCat(t) ? 'selected' : ''}>${escapeHtml(c)}</option>`
+        ).join('') + `<option value="__new__">+ New category…</option>`;
+
+        const subs = getSubtasks(t.id);
+        const subRows = subs.map(s => `
+          <div class="mc-subtask ${s.done ? 'done' : ''}" data-sub-id="${s.id}">
+            <div class="mc-subcheck ${s.done ? 'checked' : ''}" data-sub-toggle="${s.id}">${checkIconSmall()}</div>
+            <div class="mc-subtask-main">
+              <span class="mc-subtext">${escapeHtml(s.text)}</span>
+              <input type="text" class="mc-subnote-input" data-subnote-id="${s.id}" placeholder="Add a note…" value="${escapeHtml(s.note || '')}">
+            </div>
+            <button class="mc-subdel" data-sub-del="${s.id}" title="Remove subtask">×</button>
+          </div>
+        `).join('');
+        const incompleteNote = hasIncompleteSubtasks(t.id)
+          ? `<div class="mc-subtask-note">All subtasks must be checked off before this task can be marked done</div>`
+          : '';
+        const note = effNote(t);
+
+        const isDone = !!done[t.id];
+        const isCollapsed = isDone && !expandedDone.has(t.id);
+        row.className = 'mc-item' + (isDone ? ' done' : '') + (isCollapsed ? ' collapsed' : '');
+
+        const collapseToggle = isDone
+          ? `<button class="mc-collapse-toggle" data-collapse-toggle="${t.id}">${isCollapsed ? '▸ show details' : '▾ hide details'}</button>`
+          : '';
+
+        const detailsHtml = isCollapsed ? '' : `
+            <div class="mc-badges">${badges.join('')}</div>
+            <div class="mc-meta-row">
+              <div class="mc-meta-field">
+                <label>Due</label>
+                <input type="date" class="mc-due-input" data-due-id="${t.id}" value="${due}">
+              </div>
+              <div class="mc-meta-field">
+                <label>Category</label>
+                <select class="mc-cat-inline" data-cat-id="${t.id}">${catOptions}</select>
+              </div>
+            </div>
+            <textarea class="mc-note-textarea" data-note-id="${t.id}" placeholder="Add a note or description…" rows="2">${escapeHtml(note)}</textarea>
+            <div class="mc-subtasks">
+              ${subRows}
+              <div class="mc-subtask-add">
+                <input type="text" class="mc-subtask-input" placeholder="+ Add subtask… (press Enter)" data-sub-add-for="${t.id}">
+              </div>
+              ${incompleteNote}
+            </div>
+        `;
+
+        row.innerHTML = `
+          <div class="mc-check ${isDone ? 'checked' : ''}">${checkIcon()}</div>
+          <div class="mc-item-text">
+            <div class="mc-item-textrow">
+              <span>${escapeHtml(t.text)}</span>
+              ${collapseToggle}
+            </div>
+            ${detailsHtml}
+          </div>
+          <div class="mc-stamp">Boarded</div>
+        `;
+        row.addEventListener('click', () => toggle(t.id));
+
+        if (isDone){
+          const toggleBtn = row.querySelector('.mc-collapse-toggle');
+          if (toggleBtn){
+            toggleBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              if (expandedDone.has(t.id)) expandedDone.delete(t.id);
+              else expandedDone.add(t.id);
+              render();
+            });
+          }
+        }
+
+        if (isCollapsed){
+          catDiv.appendChild(row);
+          return;
+        }
+
+        const dueInput = row.querySelector('.mc-due-input');
+        dueInput.addEventListener('click', e => e.stopPropagation());
+        dueInput.addEventListener('change', async e => {
+          e.stopPropagation();
+          setOverride(t.id, { due: e.target.value });
+          await save();
+        });
+
+        const catInline = row.querySelector('.mc-cat-inline');
+        catInline.addEventListener('click', e => e.stopPropagation());
+        catInline.addEventListener('change', async e => {
+          e.stopPropagation();
+          let newCat = e.target.value;
+          if (newCat === '__new__'){
+            newCat = prompt('New category name:', effCat(t));
+            if (!newCat || !newCat.trim()){ render(); return; }
+            newCat = newCat.trim();
+          }
+          setOverride(t.id, { cat: newCat });
+          render();
+          await save();
+        });
+
+        const noteArea = row.querySelector('.mc-note-textarea');
+        noteArea.addEventListener('click', e => e.stopPropagation());
+        noteArea.addEventListener('keydown', e => e.stopPropagation());
+        noteArea.addEventListener('change', async e => {
+          setOverride(t.id, { note: e.target.value });
+          await save();
+        });
+
+        row.querySelectorAll('[data-sub-toggle]').forEach(el => {
+          el.addEventListener('click', async e => {
+            e.stopPropagation();
+            toggleSubtask(t.id, el.dataset.subToggle);
+            render();
+            await save();
+          });
+        });
+        row.querySelectorAll('[data-sub-del]').forEach(el => {
+          el.addEventListener('click', async e => {
+            e.stopPropagation();
+            deleteSubtask(t.id, el.dataset.subDel);
+            render();
+            await save();
+          });
+        });
+        row.querySelectorAll('.mc-subnote-input').forEach(el => {
+          el.addEventListener('click', e => e.stopPropagation());
+          el.addEventListener('keydown', e => e.stopPropagation());
+          el.addEventListener('change', async e => {
+            updateSubtaskNote(t.id, el.dataset.subnoteId, e.target.value);
+            await save();
+          });
+        });
+        const subAddInput = row.querySelector('.mc-subtask-input');
+        subAddInput.addEventListener('click', e => e.stopPropagation());
+        subAddInput.addEventListener('keydown', async e => {
+          e.stopPropagation();
+          if (e.key === 'Enter'){
+            const text = e.target.value.trim();
+            if (!text) return;
+            addSubtask(t.id, text);
+            render();
+            await save();
+          }
+        });
+
+        catDiv.appendChild(row);
+      });
+
+      body.appendChild(catDiv);
+    });
+
+    if (!anyVisible){
+      const empty = document.createElement('div');
+      empty.className = 'mc-empty';
+      empty.textContent = "Nothing here — try a different filter.";
+      body.appendChild(empty);
+    }
+
+    updateProgress();
+  }
+
+  function setOverride(id, patch){
+    overrides[id] = Object.assign({}, overrides[id], patch);
+  }
+
+  function addSubtask(taskId, text){
+    if (!subtasks[taskId]) subtasks[taskId] = [];
+    const id = 'sub_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    subtasks[taskId].push({ id, text, done:false, note:'' });
+  }
+  function toggleSubtask(taskId, subId){
+    const subs = subtasks[taskId] || [];
+    const s = subs.find(x => x.id === subId);
+    if (s) s.done = !s.done;
+  }
+  function deleteSubtask(taskId, subId){
+    if (!subtasks[taskId]) return;
+    subtasks[taskId] = subtasks[taskId].filter(s => s.id !== subId);
+  }
+  function updateSubtaskNote(taskId, subId, note){
+    const subs = subtasks[taskId] || [];
+    const s = subs.find(x => x.id === subId);
+    if (s) s.note = note;
+  }
+
+  function updateProgress(){
+    const tasks = allTasks();
+    const total = tasks.length;
+    const doneCount = tasks.filter(t => done[t.id]).length;
+    const pct = total ? Math.round((doneCount/total)*100) : 0;
+    document.getElementById('mcProgressLabel').textContent = `${doneCount} / ${total} packed`;
+    document.getElementById('mcProgressPct').textContent = pct + '%';
+    document.getElementById('mcProgressFill').style.width = pct + '%';
+  }
+
+  async function toggle(id){
+    const isDone = !!done[id];
+    if (!isDone && hasIncompleteSubtasks(id)){
+      const t = allTasks().find(x => x.id === id);
+      alert('"' + (t ? t.text : 'This task') + '" has subtasks that are not checked off yet. Complete all subtasks first.');
+      return;
+    }
+    done[id] = !isDone;
+    render();
+    await save();
+  }
+
+  async function save(){
+    try {
+      const payload = JSON.stringify({ done, overrides, customTasks, subtasks });
+      await window.storage.set(STORAGE_KEY, payload, true);
+      syncNote.textContent = 'Synced — shared with anyone who opens this checklist';
+    } catch (e){
+      syncNote.textContent = 'Could not sync (saved on this device only for now)';
+    }
+  }
+
+  async function load(){
+    try {
+      const result = await window.storage.get(STORAGE_KEY, true);
+      const parsed = result && result.value ? JSON.parse(result.value) : null;
+      if (parsed){
+        done = parsed.done || {};
+        overrides = parsed.overrides || {};
+        customTasks = parsed.customTasks || [];
+        subtasks = parsed.subtasks || {};
+      } else {
+        // No saved state yet — seed with the defaults gathered so far.
+        done = Object.assign({}, DEFAULT_DONE);
+        overrides = JSON.parse(JSON.stringify(DEFAULT_OVERRIDES));
+        customTasks = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_TASKS));
+        subtasks = JSON.parse(JSON.stringify(DEFAULT_SUBTASKS));
+        await save();
+      }
+    } catch (e){
+      done = Object.assign({}, DEFAULT_DONE);
+      overrides = JSON.parse(JSON.stringify(DEFAULT_OVERRIDES));
+      customTasks = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_TASKS));
+      subtasks = JSON.parse(JSON.stringify(DEFAULT_SUBTASKS));
+    }
+    syncNote.textContent = 'Synced — shared with anyone who opens this checklist';
+    render();
+  }
+
+  resetBtn.addEventListener('click', async () => {
+    if (!confirm('Reset all checked items for everyone using this checklist? (Due dates, categories, tasks, and subtasks will be kept.)')) return;
+    done = {};
+    render();
+    await save();
+  });
+
+  document.querySelectorAll('.mc-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mc-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      filter = tab.dataset.filter;
+      render();
+    });
+  });
+
+  catSelect.addEventListener('change', () => {
+    category = catSelect.value;
+    render();
+  });
+
+  addTaskBtn.addEventListener('click', () => {
+    rebuildAddCatSelect();
+    addForm.classList.add('open');
+    addTextInput.focus();
+  });
+  addCancelBtn.addEventListener('click', () => {
+    addForm.classList.remove('open');
+    addTextInput.value = '';
+    addUrgentBox.checked = false;
+    addMaliaBox.checked = false;
+  });
+  addCatSelect.addEventListener('change', () => {
+    if (addCatSelect.value === '__new__'){
+      const newCat = prompt('New category name:');
+      if (newCat && newCat.trim()){
+        const opt = document.createElement('option');
+        opt.value = newCat.trim(); opt.textContent = newCat.trim();
+        addCatSelect.insertBefore(opt, addCatSelect.lastElementChild);
+        addCatSelect.value = newCat.trim();
+      } else {
+        addCatSelect.value = allCategories()[0] || '';
+      }
+    }
+  });
+  addSubmitBtn.addEventListener('click', async () => {
+    const text = addTextInput.value.trim();
+    if (!text){ addTextInput.focus(); return; }
+    let cat = addCatSelect.value;
+    if (!cat || cat === '__new__') cat = allCategories()[0] || 'General';
+    const id = 'custom_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    customTasks.push({
+      id, cat, text,
+      urgent: addUrgentBox.checked,
+      malia: addMaliaBox.checked
+    });
+    addForm.classList.remove('open');
+    addTextInput.value = '';
+    addUrgentBox.checked = false;
+    addMaliaBox.checked = false;
+    render();
+    await save();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
+
