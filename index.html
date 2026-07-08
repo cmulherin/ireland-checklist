@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mulherin Family — Ireland Move Checklist</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <div class="boarding-pass">
+    <p class="bp-eyebrow">Mulherin family &middot; boarding pass for a move</p>
+    <h1 class="bp-title">San Mateo &rarr; Dublin</h1>
+    <div class="bp-row">
+      <div class="bp-field">
+        <span class="label">Flight</span>
+        <span class="value" id="flight-code">Aer Lingus EI 0060</span>
+      </div>
+      <div class="bp-field">
+        <span class="label">Route</span>
+        <span class="value" id="flight-route">SFO &rarr; DUB</span>
+      </div>
+      <div class="bp-field">
+        <span class="label">Seats</span>
+        <span class="value" id="flight-seats">42D &middot; 42E &middot; 42G &middot; 42H &middot; 42K</span>
+      </div>
+      <div class="bp-field bp-countdown">
+        <span class="label">Days to departure</span>
+        <span class="value" id="countdown-number">&ndash;</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-card">
+    <span id="progress-label">0 / 0 packed &middot; 0%</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div id="status-line">Loading&hellip;</div>
+
+  <div class="controls">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="urgent">Urgent</button>
+    <button class="filter-btn" data-filter="malia">Malia's tasks</button>
+    <button class="filter-btn" data-filter="open">Not done</button>
+    <select id="category-select"><option value="all">All categories</option></select>
+    <button id="reload-btn" title="Reload from Sheet">&#8635; Sync</button>
+  </div>
+
+  <form class="add-form" id="add-form">
+    <input type="text" id="add-input" placeholder="Add a task&hellip;" required />
+    <select id="add-category"></select>
+    <label class="checkbox"><input type="checkbox" id="add-urgent" /> Urgent</label>
+    <label class="checkbox"><input type="checkbox" id="add-malia" /> Malia's task</label>
+    <button type="submit">Add task</button>
+  </form>
+
+  <div id="task-list"></div>
+
+  <footer>Data lives in your Google Sheet &middot; edits sync for everyone with this link</footer>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
