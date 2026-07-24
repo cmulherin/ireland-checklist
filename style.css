@@ -1,19 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap');
+/*!
+ * Mulherin Ireland Move Checklist — TechSoup Prototype Skin
+ * Reskinned with the techsoup-prototype-skin starter kit.
+ * Prototype only — not a brand-compliant production asset.
+ */
+
+/* ---------------------------------------------------------------------- */
+/* 1. TechSoup tokens (from techsoup-prototype-skin/assets/skin.css)       */
+/* ---------------------------------------------------------------------- */
 
 :root {
-  --navy: #16324F;
-  --sky: #3D7EA6;
-  --paper: #EEF1F4;
-  --card: #FFFFFF;
-  --ink: #182530;
-  --ink-soft: #5B6B78;
-  --line: #D7DEE4;
-  --amber: #B4770C;
-  --amber-bg: #FBF0DD;
-  --teal: #1E6E7A;
-  --teal-bg: #E1F1F0;
-  --green: #2E7D4F;
-  --radius: 14px;
+  /* Primary palette */
+  --ts-blue: #00c0e8;
+  --ts-orange: #ff8300;
+
+  /* Secondary palette — blues */
+  --ts-light-blue: #d4e9ff;
+  --ts-dark-blue: #00739f;
+  --ts-deep-blue: #003966;
+
+  /* Secondary palette — other hues */
+  --ts-emerald: #00bab5;
+  --ts-yellow: #ffd000;
+
+  /* Neutrals */
+  --ts-black: #222222;
+  --ts-dark-gray: #555555;
+  --ts-gray: #b3b3b3;
+  --ts-light-gray: #e6e6e6;
+
+  /* Ultra-light tints */
+  --ts-ultra-light-blue: #f1f7fb;
+  --ts-ultra-light-yellow: #fff6cf;
+  --ts-ultra-light-gray: #f1f1f2;
+
+  --ts-white: #ffffff;
+
+  /* Semantic aliases */
+  --ts-primary: var(--ts-dark-blue);
+  --ts-primary-hover: var(--ts-deep-blue);
+  --ts-accent: var(--ts-orange);
+  --ts-accent-hover: #e67600;
+  --ts-text: var(--ts-black);
+  --ts-text-muted: var(--ts-dark-gray);
+  --ts-border: var(--ts-light-gray);
+  --ts-bg: var(--ts-white);
+  --ts-bg-tint: var(--ts-ultra-light-gray);
+
+  /* Type */
+  --ts-font-heading: "Replica", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts-font-serif: Georgia, "Times New Roman", serif;
+
+  --ts-text-xs: 0.75rem;
+  --ts-text-sm: 0.875rem;
+  --ts-text-base: 1rem;
+  --ts-text-lg: 1.125rem;
+  --ts-text-xl: 1.25rem;
+  --ts-text-2xl: 1.5rem;
+  --ts-text-3xl: 2rem;
+  --ts-text-4xl: 3rem;
+
+  --ts-space-1: 0.25rem;
+  --ts-space-2: 0.5rem;
+  --ts-space-3: 1rem;
+  --ts-space-4: 1.5rem;
+  --ts-space-5: 2rem;
+  --ts-space-6: 3rem;
+  --ts-space-7: 4rem;
+
+  --ts-radius: 4px;
+  --ts-radius-lg: 8px;
+  --ts-container-max: 1120px;
+
+  /* --- App-level aliases mapped onto TS tokens (keeps rules below short) --- */
+  --navy: var(--ts-deep-blue);
+  --sky: var(--ts-blue);
+  --paper: var(--ts-ultra-light-gray);
+  --card: var(--ts-white);
+  --ink: var(--ts-text);
+  --ink-soft: var(--ts-text-muted);
+  --line: var(--ts-border);
+  --amber: var(--ts-orange);
+  --amber-bg: var(--ts-ultra-light-yellow);
+  --teal: var(--ts-emerald);
+  --teal-bg: var(--ts-ultra-light-blue);
+  --green: var(--ts-emerald);
+  --radius: var(--ts-radius-lg);
   font-size: 16px;
 }
 
@@ -23,7 +95,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--ts-font-body);
   line-height: 1.5;
 }
 
@@ -33,10 +105,25 @@ body {
   padding: 32px 20px 80px;
 }
 
+/* --- Brand bar --- */
+.ts-brand-bar {
+  height: 6px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  background: linear-gradient(
+    to right,
+    var(--ts-blue) 0%, var(--ts-blue) 40%,
+    var(--ts-orange) 40%, var(--ts-orange) 65%,
+    var(--ts-dark-blue) 65%, var(--ts-dark-blue) 80%,
+    var(--ts-emerald) 80%, var(--ts-emerald) 90%,
+    var(--ts-yellow) 90%, var(--ts-yellow) 100%
+  );
+}
+
 /* --- Boarding pass header --- */
 .boarding-pass {
   background: var(--navy);
-  color: #F4F7F9;
+  color: var(--ts-white);
   border-radius: var(--radius);
   padding: 26px 28px 22px;
   position: relative;
@@ -59,16 +146,18 @@ body {
 }
 
 .bp-eyebrow {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-family: var(--ts-font-heading);
+  font-size: var(--ts-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #A7C4D9;
+  color: var(--ts-light-blue);
   margin: 0 0 6px;
 }
 
 .bp-title {
-  font-size: 26px;
+  font-family: var(--ts-font-heading);
+  font-size: var(--ts-text-3xl);
   font-weight: 700;
   margin: 0 0 18px;
 }
@@ -77,7 +166,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 20px 32px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--ts-font-body);
   border-top: 1px dashed rgba(255,255,255,0.25);
   padding-top: 16px;
 }
@@ -92,11 +181,11 @@ body {
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8FADC4;
+  color: var(--ts-light-blue);
 }
 
 .bp-field .value {
-  font-size: 15px;
+  font-size: var(--ts-text-lg);
   font-weight: 600;
 }
 
@@ -106,8 +195,9 @@ body {
 }
 
 .bp-countdown .value {
-  font-size: 30px;
-  color: #FBDD8C;
+  font-size: var(--ts-text-3xl);
+  font-weight: 700;
+  color: var(--ts-yellow);
 }
 
 /* --- Progress --- */
@@ -129,13 +219,13 @@ body {
 
 .progress-fill {
   height: 100%;
-  background: var(--teal);
+  background: var(--green);
   border-radius: 99px;
   transition: width 0.3s ease;
 }
 
 #progress-label {
-  font-size: 13px;
+  font-size: var(--ts-text-sm);
   color: var(--ink-soft);
   font-weight: 500;
 }
@@ -150,14 +240,16 @@ body {
 }
 
 .filter-btn {
+  font-family: var(--ts-font-heading);
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink-soft);
   padding: 8px 14px;
   border-radius: 99px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--ts-text-sm);
+  font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .filter-btn.active {
@@ -168,20 +260,23 @@ body {
 
 #category-select {
   margin-left: auto;
+  font-family: var(--ts-font-body);
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 99px;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: var(--ts-text-sm);
   color: var(--ink);
 }
 
 #reload-btn {
+  font-family: var(--ts-font-heading);
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 99px;
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: var(--ts-text-sm);
+  font-weight: 700;
   cursor: pointer;
   color: var(--ink-soft);
 }
@@ -201,17 +296,17 @@ body {
 .add-form input[type="text"] {
   flex: 1 1 220px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--ts-radius);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: var(--ts-text-sm);
   font-family: inherit;
 }
 
 .add-form select {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--ts-radius);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: var(--ts-text-sm);
   font-family: inherit;
   color: var(--ink);
 }
@@ -220,19 +315,27 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--ts-text-sm);
   color: var(--ink-soft);
 }
 
 .add-form button[type="submit"] {
-  background: var(--navy);
+  font-family: var(--ts-font-heading);
+  background: var(--ts-accent);
   color: #fff;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--ts-radius);
   padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--ts-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.add-form button[type="submit"]:hover {
+  background: var(--ts-accent-hover);
 }
 
 /* --- Task list --- */
@@ -241,11 +344,12 @@ body {
 }
 
 .category-title {
-  font-size: 13px;
+  font-family: var(--ts-font-heading);
+  font-size: var(--ts-text-sm);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-  font-weight: 600;
+  color: var(--navy);
+  font-weight: 700;
   margin: 0 0 8px;
 }
 
@@ -283,12 +387,12 @@ body {
 .task-check input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--teal);
+  accent-color: var(--ts-primary);
   flex-shrink: 0;
 }
 
 .task-text {
-  font-size: 14px;
+  font-size: var(--ts-text-sm);
 }
 
 .task-meta {
@@ -299,6 +403,7 @@ body {
 }
 
 .badge {
+  font-family: var(--ts-font-heading);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -309,12 +414,12 @@ body {
 
 .badge-urgent {
   background: var(--amber-bg);
-  color: var(--amber);
+  color: var(--ts-accent-hover);
 }
 
 .badge-malia {
   background: var(--teal-bg);
-  color: var(--teal);
+  color: var(--ts-primary);
 }
 
 .icon-btn {
@@ -327,7 +432,7 @@ body {
   padding: 4px 6px;
 }
 
-.icon-btn:hover { color: #B4232E; }
+.icon-btn:hover { color: var(--ts-orange); }
 
 .empty-state {
   background: var(--card);
@@ -336,7 +441,7 @@ body {
   padding: 28px;
   text-align: center;
   color: var(--ink-soft);
-  font-size: 14px;
+  font-size: var(--ts-text-sm);
 }
 
 .empty-state code {
@@ -346,20 +451,27 @@ body {
 }
 
 #status-line {
-  font-size: 12px;
+  font-size: var(--ts-text-xs);
   color: var(--ink-soft);
   margin-bottom: 14px;
 }
 
 #status-line.error {
-  color: #B4232E;
+  color: var(--ts-orange);
 }
 
 footer {
   text-align: center;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: var(--ts-text-xs);
   margin-top: 40px;
+}
+
+.prototype-note {
+  text-align: center;
+  color: var(--ts-gray);
+  font-size: var(--ts-text-xs);
+  margin-top: 8px;
 }
 
 @media (max-width: 480px) {
